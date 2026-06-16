@@ -1,0 +1,43 @@
+local Library = loadstring(game:HttpGet("https://raw.githubusercontent.com/xHeptc/Kavo-UI-Library/main/source.lua"))()
+local Window = Library.CreateLib("ZHAKYAMI X HUB (FOXNAME EDITION)", "Midnight")
+
+-- MAIN TAB
+local MainTab = Window:NewTab("Main")
+local MainSection = MainTab:NewSection("Auto Farm Options")
+
+-- TOGGLE: Auto Farm Level
+MainSection:NewToggle("Auto Farm Level", "Auto farm sa kasalukuyan mong level", function(state)
+    _G.AutoFarm = state
+    while _G.AutoFarm do
+        task.wait()
+        -- Dito nilalagay ang code para sa pag-atake ng mga kalaban
+        print("ZHAKYAMI HUB: Farming Level...")
+    end
+end)
+
+-- TOGGLE: Auto Farm Bone
+MainSection:NewToggle("Auto Farm Bone (Third Sea)", "Auto farm ng mga bones", function(state)
+    _G.AutoBone = state
+    while _G.AutoBone do
+        task.wait()
+        print("ZHAKYAMI HUB: Farming Bones...")
+    end
+end)
+
+-- TELEPORT TAB
+local TeleportTab = Window:NewTab("Teleports")
+local TeleportSection = TeleportTab:NewSection("Piliin ang Isla")
+
+TeleportSection:NewButton("Teleport sa Sea 1", "Dadalhin ka sa First Sea", function()
+    print("Teleporting to Sea 1...")
+end)
+
+TeleportSection:NewButton("Teleport sa Sea 2", "Dadalhin ka sa Second Sea", function()
+    print("Teleporting to Sea 2...")
+end)
+
+-- CREDITS TAB
+local SettingsTab = Window:NewTab("Settings")
+local SettingsSection = SettingsTab:NewSection("Developer Credits")
+SettingsSection:NewLabel("Owner & Creator: ZHAKYAMI X")
+SettingsSection:NewLabel("Inspired by: Foxname Hub")
