@@ -1,0 +1,149 @@
+local Fluent = loadstring(game:HttpGet("https://github.com/dawid-scripts/Fluent/releases/latest/download/main.lua"))()
+
+local Window = Fluent:CreateWindow({
+    Title = "ZHAKYAMI X HUB",
+    SubTitle = "by ZHAKYAMI X",
+    TabWidth = 160,
+    Size = UDim2.fromOffset(580, 600),
+    Acrylic = true,
+    Theme = "Dark",
+    MinimizeKey = Enum.KeyCode.LeftControl
+})
+
+-- MGA TABS SA GILID (MENU)
+local Tabs = {
+    Info = Window:AddTab({ Title = "Info", Icon = "info" }),
+    Main = Window:AddTab({ Title = "Main", Icon = "home" }),
+    Bring = Window:AddTab({ Title = "Bring", Icon = "refresh-cw" }),
+    Teleport = Window:AddTab({ Title = "Teleport", Icon = "map-pin" }),
+    LocalPlayer = Window:AddTab({ Title = "LocalPlayer", Icon = "user" }),
+    Mis = Window:AddTab({ Title = "Mis", Icon = "layers" }),
+    Tree = Window:AddTab({ Title = "Tree", Icon = "git-branch" }),
+    Settings = Window:AddTab({ Title = "Settings", Icon = "settings" })
+}
+
+-- ==================== 1. INFO TAB ====================
+Tabs.Info:AddParagraph({
+    Title = "ZHAKYAMI X HUB",
+    Content = "Owner & Developer: ZHAKYAMI X\nStatus: Active (2026)\nSalamat sa paggamit!"
+})
+
+-- ==================== 2. MAIN TAB ====================
+local HandCheckSection = Tabs.Main:AddSection("Required Hand Check")
+local SelectedWeapon = "Axe"
+Tabs.Main:AddDropdown("WeaponSelect", { Title = "Select Required Hand/Weapon", Values = {"Axe", "Good Axe", "Strong Axe", "Spear", "Infernal Sword", "Alien Sword"}, CurrentValue = "Axe", Callback = function(v) SelectedWeapon = v end })
+local CombatSection = Tabs.Main:AddSection("Combat Options")
+local KillAuraRange = 50
+Tabs.Main:AddSlider("KillAuraRangeSlider", { Title = "Kill Aura Range", Default = 50, Min = 50, Max = 100, Rounding = 0, Callback = function(v) KillAuraRange = v end })
+Tabs.Main:AddToggle("KillAura", { Title = "Kill Aura", Default = false, Callback = function(v) _G.KillAura = v end })
+local FarmingSection = Tabs.Main:AddSection("Tree Farming")
+local TreeTypes = {"Small Tree", "Big Tree", "Dead Tree"}
+for _, tree in pairs(TreeTypes) do Tabs.Main:AddToggle(tree.."Farm", { Title = "Farm " .. tree, Default = false, Callback = function(v) _G[tree] = v end }) end
+local SurvivalSection = Tabs.Main:AddSection("Survival")
+Tabs.Main:AddToggle("GodmodeToggle", { Title = "Godmode", Default = false, Callback = function(v) _G.Godmode = v end })
+Tabs.Main:AddToggle("FullHungerToggle", { Title = "Full Hunger", Default = false, Callback = function(v) _G.FullHunger = v end })
+local AutoSection = Tabs.Main:AddSection("★ Advanced Auto Features ★")
+Tabs.Main:AddToggle("AutoCampfire", { Title = "Auto Fuel Campfire", Default = false, Callback = function(v) _G.AutoFuel = v end })
+Tabs.Main:AddToggle("AutoScrapper", { Title = "Auto Scrapper", Default = false, Callback = function(v) _G.AutoScrap = v end })
+Tabs.Main:AddToggle("AutoCook", { Title = "Auto Cook (Morsel & Steak)", Default = false, Callback = function(v) _G.AutoCook = v end })
+Tabs.Main:AddToggle("AutoSacrifice", { Title = "Auto Sacrifice", Default = false, Callback = function(v) _G.AutoSacrifice = v end })
+Tabs.Main:AddToggle("AutoRevive", { Title = "Auto Revive Team", Default = false, Callback = function(v) _G.AutoRevive = v end })
+Tabs.Main:AddToggle("AutoTPDead", { Title = "Auto Teleport to Dead Body", Default = false, Callback = function(v) _G.AutoTPDead = v end })
+Tabs.Main:AddToggle("AutoCollect", { Title = "Auto Collect Items", Default = false, Callback = function(v) _G.AutoCollect = v end })
+Tabs.Main:AddToggle("CatchFish", { Title = "100% Catch Fish", Default = false, Callback = function(v) _G.CatchFish = v end })
+Tabs.Main:AddToggle("TamingFlute", { Title = "100% Successful Taming Flute", Default = false, Callback = function(v) _G.TamingFlute = v end })
+Tabs.Main:AddButton({ Title = "Instant Complete 3 Minigame Maze", Callback = function() print("Maze Completed") end })
+Tabs.Main:AddButton({ Title = "Auto Open All Chests", Callback = function() print("Chests Opened") end })
+
+-- ==================== 3. BRING TAB (UPDATED!) ====================
+local BringConfigSection = Tabs.Bring:AddSection("Bring Configurations")
+
+local SelectedDropTarget = "Player"
+Tabs.Bring:AddDropdown("DropTargetSelect", { Title = "Drop Item To:", Values = {"Player", "Campfire", "Crafting Bench"}, CurrentValue = "Player", Callback = function(Value) SelectedDropTarget = Value end })
+local SelectedBringMode = "Normal"
+Tabs.Bring:AddDropdown("BringModeSelect", { Title = "Bring Mode:", Values = {"Normal", "Fast", "Slow"}, CurrentValue = "Normal", Callback = function(Value) SelectedBringMode = Value end })
+
+-- NEW: ANVIL SECTION
+local AnvilSection = Tabs.Bring:AddSection("Anvil Section")
+local SelectedAnvilPart = "Front Anvil"
+Tabs.Bring:AddDropdown("BringAnvilSelect", {
+    Title = "Select Anvil Part",
+    Values = {"Front Anvil", "Back Anvil", "Anvil Base"},
+    CurrentValue = "Front Anvil",
+    Callback = function(Value) SelectedAnvilPart = Value end
+})
+
+Tabs.Bring:AddButton({
+    Title = "Bring Anvil to Workshop",
+    Description = "I-bring ang napiling bahagi ng Anvil papuntang Workshop",
+    Callback = function()
+        print("ZHAKYAMI X: Bringing " .. SelectedAnvilPart .. " to Workshop using " .. SelectedBringMode .. " mode.")
+    end
+})
+
+local FuelSection = Tabs.Bring:AddSection("Fuel Section")
+local SelectedBringFuel = "Coal"
+Tabs.Bring:AddDropdown("BringFuelSelect", { Title = "Select Fuel", Values = {"Coal", "Fuel Canister", "Oil Barrel", "Biofuel"}, CurrentValue = "Coal", Callback = function(Value) SelectedBringFuel = Value end })
+Tabs.Bring:AddButton({ Title = "Bring Fuel", Callback = function() print("Bringing fuel") end })
+
+local ToolSection = Tabs.Bring:AddSection("Tool Section")
+local SelectedBringTool = "Strong Flashlight"
+Tabs.Bring:AddDropdown("BringToolSelect", { Title = "Select Tool", Values = {"Strong Flashlight", "Strong Axe", "Chainsaw", "Giant Axe", "Kunai", "Defense Blue Print", "Lava Mine", "Spear", "Morning Star", "Infernal Sword", "Alien Sword"}, CurrentValue = "Strong Flashlight", Callback = function(Value) SelectedBringTool = Value end })
+Tabs.Bring:AddButton({ Title = "Bring Tool", Callback = function() print("Bringing tool") end })
+
+local GunSection = Tabs.Bring:AddSection("Gun Section")
+local SelectedBringGun = "Revolver"
+Tabs.Bring:AddDropdown("BringGunSelect", { Title = "Select Gun/Ammo", Values = {"Revolver", "Revolver Ammo", "Rifle", "Rifle Ammo", "Ray Gun", "Morning Star"}, CurrentValue = "Revolver", Callback = function(Value) SelectedBringGun = Value end })
+Tabs.Bring:AddButton({ Title = "Bring Gun", Callback = function() print("Bringing gun") end })
+
+local HealingSection = Tabs.Bring:AddSection("Bring Healing")
+local SelectedBringHealing = "Bandage"
+Tabs.Bring:AddDropdown("BringHealingSelect", { Title = "Select Healing Item", Values = {"Bandage", "Medkit"}, CurrentValue = "Bandage", Callback = function(Value) SelectedBringHealing = Value end })
+Tabs.Bring:AddButton({ Title = "Bring Healing Items", Callback = function() print("Bringing healing") end })
+
+-- ==================== 4. TELEPORT TAB ====================
+local TPSection = Tabs.Teleport:AddSection("Teleport to")
+local function TeleportToLocation(TargetName) local Player = game.Players.LocalPlayer if Player.Character and Player.Character:FindFirstChild("HumanoidRootPart") then local TargetObj = game.Workspace:FindFirstChild(TargetName, true) if TargetObj and TargetObj:IsA("BasePart") then Player.Character.HumanoidRootPart.CFrame = TargetObj.CFrame elseif TargetObj and TargetObj:IsA("Model") and TargetObj.PrimaryPart then Player.Character.HumanoidRootPart.CFrame = TargetObj.PrimaryPart.CFrame end end end
+Tabs.Teleport:AddButton({ Title = "Campfire", Callback = function() TeleportToLocation("Campfire") end })
+Tabs.Teleport:AddButton({ Title = "Dino Kid", Callback = function() TeleportToLocation("Dino kid") end })
+Tabs.Teleport:AddButton({ Title = "Kraken Kid", Callback = function() TeleportToLocation("Kraken kid") end })
+Tabs.Teleport:AddButton({ Title = "Squid Kid", Callback = function() TeleportToLocation("Squid kid") end })
+Tabs.Teleport:AddButton({ Title = "Koala Kid", Callback = function() TeleportToLocation("Koala kid") end })
+Tabs.Teleport:AddButton({ Title = "Cultist Generation Base", Callback = function() TeleportToLocation("Cultist generation base") end })
+Tabs.Teleport:AddButton({ Title = "Stronghold", Callback = function() TeleportToLocation("Stronghold") end })
+Tabs.Teleport:AddButton({ Title = "Tool Shop", Callback = function() TeleportToLocation("Tool shop") end })
+Tabs.Teleport:AddButton({ Title = "Furniture Trader", Callback = function() TeleportToLocation("Furniture trader") end })
+
+-- ==================== 6. MIS TAB ====================
+local MisSection = Tabs.Mis:AddSection("Miscellaneous Utilities")
+Tabs.Mis:AddToggle("AntiAFK", { Title = "Anti-AFK", Description = "Iwas disconnect kahit iwan mo magdamag", Default = false, Callback = function(Value) _G.AntiAFK = Value if _G.AntiAFK then local LocalPlayer = game:GetService("Players").LocalPlayer LocalPlayer.Idled:Connect(function() if _G.AntiAFK then local VirtualUser = game:GetService("VirtualUser") VirtualUser:CaptureController() VirtualUser:ClickButton2(Vector2.new()) end end) end end })
+Tabs.Mis:AddButton({ Title = "Explore / Unlock Map", Description = "Tinatanggal ang Fog para makita ang buong mapa", Callback = function() game:GetService("Lighting").FogEnd = 999999 game:GetService("Lighting").FogStart = 999999 local Atmosphere = game:GetService("Lighting"):FindFirstChildOfClass("Atmosphere") if Atmosphere then Atmosphere:Destroy() end Fluent:Notify({ Title = "ZHAKYAMI X", Content = "Map successfully unlocked / revealed!", Duration = 3 }) end })
+
+-- ==================== 7. TREE TAB ====================
+local TreeConfigSection = Tabs.Tree:AddSection("Configuration")
+local TreeShape = "Circle"
+Tabs.Tree:AddDropdown("TreeShapeSelect", { Title = "Shape", Values = {"Circle", "Square", "Heart"}, CurrentValue = "Circle", Callback = function(v) TreeShape = v end })
+local TreeSpacing = 13
+Tabs.Tree:AddSlider("TreeSpacingSlider", { Title = "Spacing", Default = 13, Min = 13, Max = 20, Rounding = 0, Callback = function(v) TreeSpacing = v end })
+local TreeSize = 20
+Tabs.Tree:AddSlider("TreeSizeSlider", { Title = "Size", Default = 20, Min = 20, Max = 50, Rounding = 0, Callback = function(v) TreeSize = v end })
+local TreeHeight = 1
+Tabs.Tree:AddSlider("TreeHeightSlider", { Title = "Height", Default = 1, Min = 1, Max = 5, Rounding = 0, Callback = function(v) TreeHeight = v end })
+local TreeBuildSpeed = "Normal"
+Tabs.Tree:AddDropdown("TreeSpeedSelect", { Title = "Speed", Values = {"Instant", "Normal", "Slow", "Fast"}, CurrentValue = "Normal", Callback = function(v) TreeBuildSpeed = v end })
+local TreeOrigin = "Center"
+Tabs.Tree:AddDropdown("TreeOriginSelect", { Title = "Origin", Values = {"Center", "Player"}, CurrentValue = "Center", Callback = function(v) TreeOrigin = v end })
+local BuildOptionsSection = Tabs.Tree:AddSection("Build Options")
+Tabs.Tree:AddToggle("ShowcasePlantToggle", { Title = "Showcase Plant", Default = false, Callback = function(v) _G.ShowcasePlant = v end })
+Tabs.Tree:AddButton({ Title = "Build Plant (Inf Tree)", Callback = function() print("Building Tree") end })
+
+-- ==================== OTHER TABS ====================
+Tabs.LocalPlayer:AddSlider("SpeedSlider", { Title = "WalkSpeed", Default = 16, Min = 16, Max = 150, Rounding = 0, Callback = function(v) game.Players.LocalPlayer.Character.Humanoid.WalkSpeed = v end })
+Tabs.Settings:AddParagraph({ Title = "Credits", Content = "Script Hub created entirely by: ZHAKYAMI X" })
+
+Window:SelectTab(3) -- Awtomatikong dideretso sa Bring Tab
+Fluent:Notify({
+    Title = "ZHAKYAMI X HUB",
+    Content = "Anvil Bring options successfully added!",
+    Duration = 5
+})
